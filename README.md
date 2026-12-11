@@ -81,8 +81,9 @@ documentation/              Problem statement, API practices, comparison
 
 The Draw.io files are editable in https://app.diagrams.net. PNG exports are embedded below so the architecture flows are visible directly on GitHub.
 
-![DevOps workflow](diagrams/devops-workflow.png)
-[Editable DevOps workflow](diagrams/devops-workflow.drawio)
+[DevOps workflow — editable Draw.io](diagrams/devops-workflow.drawio)
+
+![Monolithic architecture](diagrams/monolithic-architecture.png)
 
 ![Monolithic architecture](diagrams/monolithic-architecture.png)
 [Editable monolithic architecture](diagrams/monolithic-architecture.drawio)
