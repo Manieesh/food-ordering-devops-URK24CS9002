@@ -77,4 +77,34 @@ microservices/              Eight services + browser UI
 api-gateway/                Express reverse-proxy gateway
 diagrams/                   Editable Draw.io files + SVG previews
 documentation/              Problem statement, API practices, comparison
+```## Diagrams
+
+The Draw.io files are editable in https://app.diagrams.net. PNG exports are embedded below so the architecture flows are visible directly on GitHub.
+
+![DevOps workflow](diagrams/devops-workflow.png)
+[Editable DevOps workflow](diagrams/devops-workflow.drawio)
+
+![Monolithic architecture](diagrams/monolithic-architecture.png)
+[Editable monolithic architecture](diagrams/monolithic-architecture.drawio)
+
+![Microservices architecture](diagrams/microservices-architecture.png)
+[Editable microservices architecture](diagrams/microservices-architecture.drawio)
+
+![API Gateway architecture](diagrams/api-gateway-architecture.png)
+[Editable API Gateway architecture](diagrams/api-gateway-architecture.drawio)
+
+## Suggested demonstration
+1. Start the monolith and create an order.
+2. Explain that all domain modules deploy together and share one process/database boundary.
+3. Start the eight services and show that each owns a separate process and port.
+4. Start the gateway and demonstrate one stable client endpoint routing to multiple services.
+5. Compare deployment, scaling, fault isolation, operational complexity and data ownership.
+
+## Repository layout
+```text
+monolithic/                 Single Express app + browser UI
+microservices/              Eight services + browser UI
+api-gateway/                Express reverse-proxy gateway
+diagrams/                   Editable Draw.io files + SVG previews
+documentation/              Problem statement, API practices, comparison
 ```
