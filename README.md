@@ -20,27 +20,61 @@ cd monolithic
 npm install
 npm start
 ```
-Open http://localhost:3000.
+Open http://localhost:3000. The monolith owns users, restaurants, menu, cart, orders, payments and delivery in one process.
 
 ## 2. Run microservices
+Open a terminal in `microservices`, then:
 ```bash
-cd microservices
 npm install
 npm run start:all
 ```
-Open http://localhost:5173. The eight services use ports 5001–5008: users, restaurants, menu, cart, orders, payments, tracking, deliveries.
+Open http://localhost:5173. Service ports:
+
+| Service | Port | Base path |
+|---|---:|---|
+| User | 5001 | `/api/users` |
+| Restaurant | 5002 | `/api/restaurants` |
+| Menu | 5003 | `/api/menu` |
+| Cart | 5004 | `/api/cart` |
+| Order | 5005 | `/api/orders` |
+| Payment | 5006 | `/api/payments` |
+| Tracking | 5007 | `/api/tracking` |
+| Delivery | 5008 | `/api/deliveries` |
+
+Stop all processes with Ctrl+C. In-memory state is local to each service.
 
 ## 3. Run the API gateway
-Start the microservices first, then in another terminal:
+Start the eight services as above. In another terminal:
 ```bash
 cd api-gateway
 npm install
 npm start
 ```
-Gateway: http://localhost:5000. Health: `GET /health`. It proxies `/api/users`, `/api/restaurants`, `/api/menu`, `/api/cart`, `/api/orders`, `/api/payments`, `/api/tracking`, and `/api/deliveries`.
+Gateway: http://localhost:5000. It forwards the domain API paths to the corresponding service. Gateway health: `GET /health`.
 
-## Diagrams
-Open `.drawio` sources in https://app.diagrams.net. SVG previews are included in `diagrams/`.
+## API examples
+```bash
+curl http://localhost:5000/health
+curl http://localhost:5000/api/restaurants
+curl http://localhost:5000/api/menu
+curl -X POST http://localhost:5000/api/orders -H 'Content-Type: application/json' -d '{"customerId":"U100","items":[{"itemId":"M101","name":"Classic Burger","quantity":2,"price":149}],"total":298}'
+```
 
-## Limitations
-This is a classroom demonstration, not production commerce software. Data is in memory, payment is simulated, and authentication/database persistence are not implemented.
+## Draw.io diagrams
+Open any `.drawio` file in https://app.diagrams.net (File → Open From → Device). Editable Draw.io XML sources and matching SVG previews are included in `diagrams/`.
+
+## Suggested demonstration
+1. Start the monolith and create an order.
+2. Explain that all domain modules deploy together and share one process/database boundary.
+3. Start the eight services and show that each owns a separate process and port.
+4. Start the gateway and demonstrate one stable client endpoint routing to multiple services.
+5. Compare deployment, scaling, fault isolation, operational complexity and data ownership.
+
+## Repository layout
+```text
+monolithic/                 Single Express app + browser UI
+microservices/              Eight services + browser UI
+api-gateway/                Express reverse-proxy gateway
+diagrams/                   Editable Draw.io files + SVG previews
+documentation/              Problem statement, API practices, comparison
+```

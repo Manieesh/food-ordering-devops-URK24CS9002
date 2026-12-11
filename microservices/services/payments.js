@@ -1,0 +1,2 @@
+const express=require('express');const app=express();app.use(express.json());app.get('/health',(q,s)=>s.json({service:'payments',status:'ok'}));const payments=[];app.post('/',(q,s)=>{const p={id:'P'+Date.now(),orderId:q.body.orderId,amount:q.body.amount,status:'SIMULATED_SUCCESS',provider:'DEMO'};payments.push(p);s.status(201).json(p)});app.get('/',(q,s)=>s.json(payments));
+const port=5006;app.listen(port,()=>console.log('payments service listening on '+port));

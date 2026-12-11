@@ -1,0 +1,2 @@
+const express=require('express');const app=express();app.use(express.json());app.get('/health',(q,s)=>s.json({service:'menu',status:'ok'}));app.get('/',(q,s)=>s.json([{id:'M101',restaurantId:'R101',name:'Classic Burger',price:149},{id:'M102',restaurantId:'R101',name:'Paneer Wrap',price:129},{id:'M103',restaurantId:'R101',name:'Veg Pizza',price:219}]));
+const port=5003;app.listen(port,()=>console.log('menu service listening on '+port));

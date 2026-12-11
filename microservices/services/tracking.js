@@ -1,0 +1,2 @@
+const express=require('express');const app=express();app.use(express.json());app.get('/health',(q,s)=>s.json({service:'tracking',status:'ok'}));const events=[];app.get('/:orderId',(q,s)=>s.json(events.filter(x=>x.orderId===q.params.orderId)));app.post('/',(q,s)=>{const e={id:'T'+Date.now(),orderId:q.body.orderId,status:q.body.status||'PREPARING',at:new Date().toISOString()};events.push(e);s.status(201).json(e)});
+const port=5007;app.listen(port,()=>console.log('tracking service listening on '+port));
