@@ -1,12 +1,13 @@
-# DevOps Workflow
+# FoodExpress — DevOps workflow
 
-1. Create a feature branch for each change.
-2. Run `npm install` and start the relevant application locally.
-3. Exercise health and CRUD endpoints with curl or Postman.
-4. Review code, validate configuration and keep secrets out of Git.
-5. Commit with a descriptive message and push to GitHub.
-6. For a production pipeline, add CI jobs for linting, tests, dependency audit and build.
-7. Build immutable container images, scan them and deploy via a controlled environment.
-8. Monitor health, latency, error rate and resource usage; maintain rollback capability.
+This diagram follows the reference repository's proposed lifecycle:
 
-Suggested future improvements: Dockerfiles and Compose, automated tests, OpenAPI specs, environment-based service URLs, database adapters and GitHub Actions CI.
+1. Plan requirements and architecture.
+2. Develop source code for the monolith, services and gateway.
+3. Commit and push the source code to GitHub.
+4. Install dependencies and build.
+5. Test the user interface, service endpoints and gateway routes.
+6. Deploy/run the application.
+7. Monitor services and improve continuously.
+
+This is a proposed learning workflow. Automated CI/CD, deployment automation and production monitoring are not configured in this repository.
