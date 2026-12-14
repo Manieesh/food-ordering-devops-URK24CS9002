@@ -109,3 +109,20 @@ api-gateway/                Express reverse-proxy gateway
 diagrams/                   Editable Draw.io files + SVG previews
 documentation/              Problem statement, API practices, comparison
 ```
+
+
+## 4. Run the Flask monolithic assignment application
+
+The assignment-specific Flask implementation is available in `flask-monolithic/`. It preserves the original Node.js monolith, microservices and API Gateway implementations above.
+
+```bash
+cd flask-monolithic
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+pip install -r requirements.txt
+python app.py
+```
+
+Open http://127.0.0.1:5000. This version uses Flask with a shared SQLite database and covers all eight required modules. See [Flask application README](flask-monolithic/README.md), [architecture explanation](flask-monolithic/documentation/architecture-explanation.md) and [architecture diagram](flask-monolithic/diagrams/monolithic-architecture.svg).
+
+> The Flask version is the assignment implementation. The existing Node.js versions remain as the separate DevOps architecture-comparison work.
