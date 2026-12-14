@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#355e48"/></marker></defs>
+<rect width="1200" height="760" fill="#f8faf7"/>
+<text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#20392b">FoodExpress — Monolithic Architecture</text>
+<rect x="450" y="78" width="300" height="65" rx="14" fill="#e2f0e6" stroke="#4e8062" stroke-width="2"/>
+<text x="600" y="117" text-anchor="middle" font-family="Arial" font-size="20" fill="#20392b">Customer / Browser</text>
+<path d="M600 143 V178" stroke="#355e48" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="330" y="185" width="540" height="75" rx="14" fill="#edf2d5" stroke="#8b9d4b" stroke-width="2"/>
+<text x="600" y="216" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#344323">Frontend</text>
+<text x="600" y="241" text-anchor="middle" font-family="Arial" font-size="15" fill="#52613d">HTML · CSS · JavaScript</text>
+<path d="M600 260 V295" stroke="#355e48" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="100" y="302" width="1000" height="300" rx="20" fill="#f0f6f1" stroke="#355e48" stroke-width="3"/>
+<text x="600" y="337" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#20392b">Single Flask Application</text>
+<g font-family="Arial" font-size="16" text-anchor="middle" fill="#20392b">
+<rect x="135" y="365" width="210" height="70" rx="10" fill="#fff" stroke="#7d9d88"/><text x="240" y="407">1. User Management</text>
+<rect x="375" y="365" width="210" height="70" rx="10" fill="#fff" stroke="#7d9d88"/><text x="480" y="407">2. Restaurant Management</text>
+<rect x="615" y="365" width="210" height="70" rx="10" fill="#fff" stroke="#7d9d88"/><text x="720" y="407">3. Menu Management</text>
+<rect x="855" y="365" width="210" height="70" rx="10" fill="#fff" stroke="#7d9d88"/><text x="960" y="407">4. Shopping Cart</text>
+<rect x="135" y="465" width="210" height="70" rx="10" fill="#fff" stroke="#7d9d88"/><text x="240" y="507">5. Order Management</text>
+<rect x="375" y="465" width="210" height="70" rx="10" fill="#fff" stroke="#7d9d88"/><text x="480" y="507">6. Payment Management</text>
+<rect x="615" y="465" width="210" height="70" rx="10" fill="#fff" stroke="#7d9d88"/><text x="720" y="507">7. Order Tracking</text>
+<rect x="855" y="465" width="210" height="70" rx="10" fill="#fff" stroke="#7d9d88"/><text x="960" y="507">8. Delivery Management</text>
+</g>
+<path d="M600 602 V635" stroke="#355e48" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="330" y="642" width="540" height="75" rx="14" fill="#e5edf8" stroke="#5d7da5" stroke-width="2"/>
+<text x="600" y="673" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#263d59">Shared Database — SQLite</text>
+<text x="600" y="698" text-anchor="middle" font-family="Arial" font-size="14" fill="#52677f">Users · Restaurants · Menu · Cart · Orders · Payments · Deliveries</text>
+</svg>
