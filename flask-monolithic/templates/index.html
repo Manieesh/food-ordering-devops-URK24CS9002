@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodExpress | Online Food Ordering</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">Food<span>Express</span></a><nav><a href="#menu">Menu</a><a href="#orders">My Orders</a><button id="authButton" class="outline">Login / Register</button><button id="logoutButton" class="outline hidden">Logout</button></nav></header>
+<main>
+<section class="hero"><div><p class="eyebrow">GOOD FOOD. GOOD MOOD.</p><h1>Your cravings,<br><em>delivered.</em></h1><p>Discover delicious meals, order in seconds and follow every step to your door.</p><a class="primary link-button" href="#menu">Explore menu</a></div><div class="hero-art"><div class="food-orbit">🍔</div><span>Freshly made · Quickly delivered</span></div></section>
+<section class="section" id="menu"><div class="section-heading"><div><p class="eyebrow">OUR KITCHEN</p><h2>Popular right now</h2></div><span class="muted">Fresh picks from FoodExpress Kitchen</span></div><div id="menuGrid" class="menu-grid"></div></section>
+<section class="section split">
+<div><p class="eyebrow">YOUR SELECTION</p><h2>Shopping cart</h2><div id="cartList" class="panel">Log in to manage your cart.</div><div class="cart-footer"><strong id="cartTotal">Total: ₹0.00</strong><button id="checkoutButton" class="primary">Place order</button></div></div>
+<div id="authPanel" class="panel auth-panel"><p class="eyebrow">WELCOME TO FOODEXPRESS</p><h2>Sign in or create account</h2><div class="tabs"><button data-tab="login" class="tab active">Login</button><button data-tab="register" class="tab">Register</button></div><form id="authForm"><div id="nameField" class="hidden"><label>Full name</label><input name="name" placeholder="Your name"></div><label>Email</label><input name="email" type="email" placeholder="you@example.com" required><label>Password</label><input name="password" type="password" minlength="6" placeholder="At least 6 characters" required><button class="primary full" type="submit">Continue</button></form><p id="authMessage" class="message"></p></div>
+</section>
+<section class="section" id="orders"><div class="section-heading"><div><p class="eyebrow">ORDER UPDATES</p><h2>Your recent orders</h2></div></div><div id="ordersList" class="orders-grid"><div class="panel">Log in to see your orders.</div></div></section>
+</main>
+<footer>FoodExpress · Academic monolithic architecture demonstration · Simulated payments only</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
